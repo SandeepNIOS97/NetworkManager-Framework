@@ -63,7 +63,7 @@ NetworkManager.shared.configure(
 
 ```swift
 // Define your service endpoints
-struct UserService: AIServiceType {
+struct UserService: ServiceType {
     func getUrl() -> String {
         return "https://api.example.com/users"
     }
@@ -83,7 +83,7 @@ do {
 }
 
 // POST request with data
-struct CreateUserService: AIServiceType {
+struct CreateUserService: ServiceType {
     func getUrl() -> String {
         return "https://api.example.com/users"
     }
@@ -107,7 +107,7 @@ do {
 
 ```swift
 // Single file upload
-struct UploadService: AIServiceType {
+struct UploadService: ServiceType {
     func getUrl() -> String {
         return "https://api.example.com/upload"
     }
@@ -394,7 +394,7 @@ class MockNetworkManager: NetworkManagerProtocol {
     var mockError: NetworkError?
     
     func apiCommunication<T: Decodable>(
-        serviceType: AIServiceType,
+        serviceType: ServiceType,
         inputPayload: Encodable? = nil,
         queryPayload: Encodable? = nil,
         type: T.Type,

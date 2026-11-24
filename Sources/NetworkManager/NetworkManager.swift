@@ -12,7 +12,7 @@ public extension Notification.Name {
     
 }
 
-public protocol AIServiceType {
+public protocol ServiceType {
     
     func getUrl() -> String
     
@@ -229,7 +229,7 @@ open class NetworkManager: NetworkManagerProtocol, @unchecked Sendable {
     }
     
     public func apiCommunication<T: Decodable>(
-        serviceType: AIServiceType,
+        serviceType: ServiceType,
         inputPayload: Encodable? = nil,
         queryPayload: Encodable? = nil,
         type: T.Type,
@@ -291,7 +291,7 @@ open class NetworkManager: NetworkManagerProtocol, @unchecked Sendable {
         return result
     }
     
-    public func uploadData<T: Decodable>(to serviceType: AIServiceType, inputPayload: [String: String], media: UploadableData? = nil, type: T.Type) async throws -> T {
+    public func uploadData<T: Decodable>(to serviceType: ServiceType, inputPayload: [String: String], media: UploadableData? = nil, type: T.Type) async throws -> T {
         
         guard let url = URL(string: serviceType.getUrl()) else {
             throw NetworkError.urlEncodingFailed
@@ -318,7 +318,7 @@ open class NetworkManager: NetworkManagerProtocol, @unchecked Sendable {
     
     
     public func uploadMultipleData<T: Decodable>(
-        to serviceType: AIServiceType,
+        to serviceType: ServiceType,
         inputPayload: [String: String],
         media: [UploadableData]?,
         type: T.Type

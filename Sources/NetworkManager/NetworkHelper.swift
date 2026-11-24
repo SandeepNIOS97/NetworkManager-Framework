@@ -57,22 +57,22 @@ public protocol NetworkManagerProtocol {
     /// - Returns: Response Type returns
     
     func apiCommunication<T: Decodable> (
-        serviceType: AIServiceType,
+        serviceType: ServiceType,
         inputPayload: Encodable?,
         queryPayload: Encodable?,
         type: T.Type,
         apiType: HttpMethod
     ) async throws -> T
     
-    func uploadData<T: Decodable>(to serviceType: AIServiceType, inputPayload: [String: String], media: UploadableData?, type:T.Type) async throws -> T
-    func uploadMultipleData<T: Decodable>(to serviceType: AIServiceType, inputPayload: [String: String], media: [UploadableData]?, type: T.Type) async throws -> T
+    func uploadData<T: Decodable>(to serviceType: ServiceType, inputPayload: [String: String], media: UploadableData?, type:T.Type) async throws -> T
+    func uploadMultipleData<T: Decodable>(to serviceType: ServiceType, inputPayload: [String: String], media: [UploadableData]?, type: T.Type) async throws -> T
     func downloadFileFromUrl(from urlString: String) async throws -> URL // No generic type needed
     var sessionTaskDelegate: URLSessionTaskDelegate? { get set }
 }
 
 public extension NetworkManagerProtocol {
     func apiCommunication<T: Decodable> (
-        serviceType: AIServiceType,
+        serviceType: ServiceType,
         inputPayload: Encodable? = nil,
         queryPayload: Encodable? = nil,
         type: T.Type,
@@ -85,7 +85,7 @@ public extension NetworkManagerProtocol {
             apiType: apiType
         )
     }
-    func uploadData<T: Decodable>(to serviceType: AIServiceType, inputPayload: [String: String], media: UploadableData?, type: T.Type) async throws -> T {
+    func uploadData<T: Decodable>(to serviceType: ServiceType, inputPayload: [String: String], media: UploadableData?, type: T.Type) async throws -> T {
         try await uploadData(to: serviceType, inputPayload: inputPayload, media: media, type: type)
     }
     

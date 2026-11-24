@@ -49,10 +49,10 @@ import NetworkManager_Framework
 
 // Initialize the NetworkManager with configuration
 let networkConfig = MyNetworkConfiguration() // Implement NetworkConfigurationProvider
-let networkManager = MyAINetworkManager(configProvider: networkConfig)
+let networkManager = NetworkManager(configProvider: networkConfig)
 
 // Or use the shared singleton instance
-MyAINetworkManager.shared.configure(
+NetworkManager.shared.configure(
     configProvider: networkConfig,
     headerProvider: MyCustomHeaderProvider(),
     connectivityMonitor: MyReachability()
@@ -72,7 +72,7 @@ struct UserService: AIServiceType {
 // Simple GET request
 let service = UserService()
 do {
-    let users: [User] = try await MyAINetworkManager.shared.apiCommunication(
+    let users: [User] = try await NetworkManager.shared.apiCommunication(
         serviceType: service,
         type: [User].self,
         apiType: .GET
@@ -91,7 +91,7 @@ struct CreateUserService: AIServiceType {
 
 let userData = User(name: "John", email: "john@example.com")
 do {
-    let createdUser: User = try await MyAINetworkManager.shared.apiCommunication(
+    let createdUser: User = try await NetworkManager.shared.apiCommunication(
         serviceType: CreateUserService(),
         inputPayload: userData,
         type: User.self,
@@ -122,7 +122,7 @@ let uploadableFile = UploadableData(
 )
 
 do {
-    let response: UploadResponse = try await MyAINetworkManager.shared.uploadData(
+    let response: UploadResponse = try await NetworkManager.shared.uploadData(
         to: UploadService(),
         inputPayload: ["userId": "123"],
         media: uploadableFile,
@@ -136,7 +136,7 @@ do {
 // Multiple files upload
 let files = [file1, file2, file3]
 do {
-    let response: UploadResponse = try await MyAINetworkManager.shared.uploadMultipleData(
+    let response: UploadResponse = try await NetworkManager.shared.uploadMultipleData(
         to: UploadService(),
         inputPayload: ["userId": "123"],
         media: files,
@@ -157,7 +157,7 @@ let sslConfig = SSLPinningConfiguration(
     validateHostname: true
 )
 
-MyAINetworkManager.shared.configure(
+NetworkManager.shared.configure(
     sslPiningConfiguration: sslConfig,
     configProvider: networkConfig
 )
@@ -208,7 +208,7 @@ class MyCustomHeaderProvider: RequestHeaderProvider {
 }
 
 // Set the custom header provider
-MyAINetworkManager.shared.setHeaderProvider(MyCustomHeaderProvider())
+NetworkManager.shared.setHeaderProvider(MyCustomHeaderProvider())
 ```
 
 ### Session/Authentication Management
@@ -238,7 +238,7 @@ class MyAppSession: SessionProtocol {
 }
 
 // Configure the session provider
-MyAINetworkManager.shared.setSessionProvider(MyAppSession())
+NetworkManager.shared.setSessionProvider(MyAppSession())
 ```
 
 ### Network Connectivity Monitoring
@@ -253,7 +253,7 @@ class MyReachability: NetworkConnectivityProtocol {
     }
 }
 
-MyAINetworkManager.shared.setConnectivityMonitor(MyReachability())
+NetworkManager.shared.setConnectivityMonitor(MyReachability())
 ```
 
 ## Dependency Injection
@@ -266,9 +266,9 @@ protocol APIServiceProtocol {
 }
 
 class APIService: APIServiceProtocol {
-    private let networkManager: MyAINetworkManager
+    private let networkManager: NetworkManager
     
-    init(networkManager: MyAINetworkManager = MyAINetworkManager.shared) {
+    init(networkManager: NetworkManager = NetworkManager.shared) {
         self.networkManager = networkManager
     }
     
@@ -299,7 +299,7 @@ enum NetworkError: Error {
 }
 
 do {
-    let data: SomeType = try await MyAINetworkManager.shared.apiCommunication(
+    let data: SomeType = try await NetworkManager.shared.apiCommunication(
         serviceType: service,
         type: SomeType.self,
         apiType: .GET
@@ -328,7 +328,7 @@ The framework automatically handles 401 responses and attempts to refresh the to
 
 ```swift
 // Configure session provider with token refresh logic
-MyAINetworkManager.shared.setSessionProvider(MyAppSession())
+NetworkManager.shared.setSessionProvider(MyAppSession())
 
 // Token refresh will happen automatically on 401 responses
 // The request will be retried up to maxRetryLimit times
@@ -389,7 +389,7 @@ The framework is designed with testability in mind through dependency injection:
 
 ```swift
 // Mock NetworkManager for testing
-class MockNetworkManager: MyAINetworkManagerProtocol {
+class MockNetworkManager: NetworkManagerProtocol {
     var mockData: Decodable?
     var mockError: NetworkError?
     
@@ -423,7 +423,7 @@ When token refresh fails, a notification is posted:
 
 ```swift
 NotificationCenter.default.addObserver(
-    forName: NSNotification.Name("MyAINetwork.tokenRefreshFailed"),
+    forName: NSNotification.Name("Network.tokenRefreshFailed"),
     object: nil,
     queue: .main
 ) { _ in

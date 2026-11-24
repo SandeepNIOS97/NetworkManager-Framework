@@ -20,17 +20,17 @@ open class URLSessionManager: URLSessionProtocol {
     //1 IMPORTANT: strong reference. URLSession retains its delegate, but we also
     // / need to keep it reachable so callers can update the SSL configuration
     /// later (and to avoid the delegate being deallocated when a temporary default value is passed in).
-    public private(set) var sessionProtocol: MyAIPinningURLSessionProtcol
+    public private(set) var sessionProtocol: PinningURLSessionProtcol
     public var session: URLSession
     public init(
-        sessionProtocol: MyAIPinningURLSessionProtcol? = nil,
+        sessionProtocol: PinningURLSessionProtcol? = nil,
         configuration: NetworkConfiguration? = nil,
         sslConfiguration: SSLPinningConfiguration? = nil
     ) {
         // Build (or accept) a strongly-held pinning delegate that already
         // carries the SSL configuration so pinning works from the first request.
         let delegate = sessionProtocol
-        ?? MyAIPinningURLSessionDelegate (sslConfiguration: sslConfiguration)
+        ?? PinningURLSessionDelegate (sslConfiguration: sslConfiguration)
         self.sessionProtocol = delegate
         
         let
@@ -45,7 +45,7 @@ open class URLSessionManager: URLSessionProtocol {
     }
 }
 // MARK: - NetworkManagerProtocol
-public protocol MyAINetworkManagerProtocol {
+public protocol NetworkManagerProtocol {
     
     ///  APl for networking request
     /// - Parameters:
@@ -70,7 +70,7 @@ public protocol MyAINetworkManagerProtocol {
     var sessionTaskDelegate: URLSessionTaskDelegate? { get set }
 }
 
-public extension MyAINetworkManagerProtocol {
+public extension NetworkManagerProtocol {
     func apiCommunication<T: Decodable> (
         serviceType: AIServiceType,
         inputPayload: Encodable? = nil,
@@ -106,7 +106,7 @@ public extension MyAINetworkManagerProtocol {
     }
 }
 
-public extension MyAINetworkManagerProtocol {
+public extension NetworkManagerProtocol {
     /// Method to validate response
     /// - Parameter statusCode: Response status code
     /// - Returns: Network error type

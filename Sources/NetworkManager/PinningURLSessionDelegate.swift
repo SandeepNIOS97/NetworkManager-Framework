@@ -19,10 +19,10 @@ public protocol SSLPinningConfiguration {
     func getLocalSSLKeys () -> [String]
 }
 
-public protocol MyAIPinningURLSessionProtcol: AnyObject, URLSessionDelegate {
+public protocol PinningURLSessionProtcol: AnyObject, URLSessionDelegate {
 }
 
-open class MyAIPinningURLSessionDelegate: NSObject, @unchecked Sendable {
+open class PinningURLSessionDelegate: NSObject, @unchecked Sendable {
     private enum PinningError: Error {
         case noCertificatesFromServer
         case failedToGetPublicKey
@@ -121,7 +121,7 @@ open class MyAIPinningURLSessionDelegate: NSObject, @unchecked Sendable {
     }
 }
 
-extension MyAIPinningURLSessionDelegate: MyAIPinningURLSessionProtcol {
+extension PinningURLSessionDelegate: PinningURLSessionProtcol {
     public func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         guard let config = sslConfiguration,
               config.shouldEnableSSLPinning(),

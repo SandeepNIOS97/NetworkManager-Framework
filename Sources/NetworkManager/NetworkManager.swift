@@ -8,7 +8,7 @@ public extension Notification.Name {
     
     /// Posted when refreshing the auth token fails and the user should be logged out.
     
-    static let tokenRefreshFailed = Notification.Name("MyAINetwork.tokenRefreshFailed")
+    static let tokenRefreshFailed = Notification.Name("Network.tokenRefreshFailed")
     
 }
 
@@ -119,8 +119,8 @@ public protocol NetworkConnectivityProtocol {
 }
 
 // MARK: - NetworkManager Implementation
-open class MyAINetworkManager: MyAINetworkManagerProtocol, @unchecked Sendable {
-    public static let shared = MyAINetworkManager()
+open class NetworkManager: NetworkManagerProtocol, @unchecked Sendable {
+    public static let shared = NetworkManager()
     private var appSessionProtocol: SessionProtocol?
     private var urlSessionProtocol: URLSessionProtocol
     private var configProvider: NetworkConfigurationProvider?
@@ -179,7 +179,7 @@ open class MyAINetworkManager: MyAINetworkManagerProtocol, @unchecked Sendable {
     
     /// Inject / override the SSL pining configuration and prepare URLSessionManager after initialization.
     public func setURLSession(_ sslPiningConfiguration: SSLPinningConfiguration) {
-        let sslPiningURLManager = MyAIPinningURLSessionDelegate(sslConfiguration: sslPiningConfiguration)
+        let sslPiningURLManager = PinningURLSessionDelegate(sslConfiguration: sslPiningConfiguration)
         self.urlSessionProtocol = URLSessionManager(sessionProtocol: sslPiningURLManager)
     }
     
@@ -193,7 +193,7 @@ open class MyAINetworkManager: MyAINetworkManagerProtocol, @unchecked Sendable {
     ///    Example:
     ///    ....
     ///
-    ///    MyAINetworkManager. shared.configure (
+    ///    NetworkManager. shared.configure (
     ///    appSessionProtocol: MyAppSession(),
     ///    configProvider: MyAppNetworkConfig (),
     ///    connectivityMonitor: MyReachability(),
@@ -379,7 +379,7 @@ open class MyAINetworkManager: MyAINetworkManagerProtocol, @unchecked Sendable {
 }
 
 // MARK: - Network manager Supporting private functions
-extension MyAINetworkManager {
+extension NetworkManager {
     func dataToJSON(data: Data) -> Any? {
         do {
             let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any]

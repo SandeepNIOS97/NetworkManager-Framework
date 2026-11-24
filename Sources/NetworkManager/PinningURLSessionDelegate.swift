@@ -34,11 +34,8 @@ open class PinningURLSessionDelegate: NSObject, @unchecked Sendable {
     private var sslConfiguration: SSLPinningConfiguration?
     private
     let rsa2048ASN1Header:
-    [UInt8] = [
-        0x30,0x82, 0x01, 0x22, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86,
-        0xF7, 0x00, 0x05, 0x00, 0xF7, 0x0D, 0x01, 0x01, 0x01, 0x03, 0x82, 0x01
-    ]
-    
+    [UInt8] = []    /// Todo: Insert RSA Header here
+
     public init (sslConfiguration: SSLPinningConfiguration? = nil) {
         self.sslConfiguration = sslConfiguration
         super.init()
